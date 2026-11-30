@@ -28,7 +28,7 @@
   {{ end }}
 
   {{ with partial "pubs-filtered.html" (dict "names" .Params.bib_names) }}
-  <h2>Publications with the group</h2>
+  <h2>Selected publications</h2>
   {{ partial "pub-list.html" . }}
   {{ end }}
 </div>
