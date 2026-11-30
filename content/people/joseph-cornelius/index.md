@@ -2,7 +2,7 @@
 title: "Joseph Cornelius"
 role: "Researcher"
 status: current            # current | former
-weight: 3                # order on the People page
+weight: 4                # order on the People page
 photo: photo.jpg
 email: "joseph.cornelius@supsi.ch"
 themes: ["health", "llm-trust", "literature"]
