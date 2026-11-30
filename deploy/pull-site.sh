@@ -7,9 +7,17 @@
 # Hugo is downloaded automatically on first run (single file, no admin rights).
 set -euo pipefail
 
+#
+# Settings can be given from outside, e.g.  WEBROOT=/var/www/nlp ./pull-site.sh
+# FORCE=1 rebuilds even if nothing changed.
 REPO_URL="https://github.com/IDSIA-NLP/website.git"
-WEBROOT="/path/to/web/root"            # TODO: folder Apache serves
-WORKDIR="$HOME/nlp-website"            # working files (not served)
+WEBROOT="${WEBROOT:-/path/to/web/root}"   # folder Apache serves
+WORKDIR="${WORKDIR:-$HOME/nlp-website}"   # working files (not served)
+FORCE="${FORCE:-0}"
+
+if [ ! -d "$WEBROOT" ]; then
+  echo "WEBROOT '$WEBROOT' does not exist" >&2; exit 1
+fi
 HUGO_VERSION="0.145.0"
 
 SRC="$WORKDIR/src"
@@ -35,7 +43,7 @@ REV="$(git -C "$SRC" rev-parse HEAD)"
 
 # Rebuild if main changed, or if the last build is older than a day
 # (so projects move from "current" to "past" when their end year passes).
-if [ -f "$STAMP" ] && [ "$(cat "$STAMP")" = "$REV" ] && [ -z "$(find "$STAMP" -mmin +1440)" ]; then
+if [ "$FORCE" != 1 ] && [ -f "$STAMP" ] && [ "$(cat "$STAMP")" = "$REV" ] && [ -z "$(find "$STAMP" -mmin +1440)" ]; then
   exit 0
 fi
 
@@ -45,7 +53,8 @@ rm -rf "$WORKDIR/public"
 "$HUGO" --gc --minify --quiet -d "$WORKDIR/public"
 
 # --delete removes files that are no longer part of the site.
+# --chmod keeps files writable for the webadmins group (folders keep the group).
 # Add --exclude lines for anything on the server that must be kept.
-rsync -a --delete "$WORKDIR/public/" "$WEBROOT/"
+rsync -a --delete --chmod=D2775,F664 "$WORKDIR/public/" "$WEBROOT/"
 echo "$REV" > "$STAMP"
 echo "$(date -Is) built ${REV:0:7}"

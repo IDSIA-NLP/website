@@ -17,4 +17,4 @@ We supervise and co-supervise bachelor's and master's theses and internships, ma
 
 ## Open positions
 
-Open positions are announced in [News](../news/). Unsolicited applications are welcome.
+Open positions are announced in [News](../news/).
