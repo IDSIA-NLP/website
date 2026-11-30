@@ -2,7 +2,7 @@
 title: "Vani Kanjirangat"
 role: "Researcher"
 status: current            # current | former
-weight: 4                # order on the People page
+weight: 3                # order on the People page
 photo: photo.jpg
 email: "vani.kanjirangat@supsi.ch"
 themes: ["languages", "llm-trust", "literature"]
