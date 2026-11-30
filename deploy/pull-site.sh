@@ -53,8 +53,8 @@ rm -rf "$WORKDIR/public"
 "$HUGO" --gc --minify --quiet -d "$WORKDIR/public"
 
 # --delete removes files that are no longer part of the site.
-# --chmod keeps files writable for the webadmins group (folders keep the group).
+# --no-g and --chmod: files take the web folder's group (webadmins) and stay writable for it.
 # Add --exclude lines for anything on the server that must be kept.
-rsync -a --delete --chmod=D2775,F664 "$WORKDIR/public/" "$WEBROOT/"
+rsync -a --no-g --delete --chmod=D2775,F664 "$WORKDIR/public/" "$WEBROOT/"
 echo "$REV" > "$STAMP"
 echo "$(date -Is) built ${REV:0:7}"
