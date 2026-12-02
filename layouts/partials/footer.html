@@ -8,8 +8,9 @@
     <div>
       <strong>Contact</strong><br>
       {{ site.Params.contact_name }}<br>
-      {{ with site.Params.contact_email }}<a href="mailto:{{ . }}">{{ . }}</a><br>{{ end }}
+      {{ with site.Params.contact_email }}<a href="mailto:{{ . }}">{{ . }}</a><br>{{ end }}      
       <a href="{{ site.Params.github }}">GitHub</a>
+      {{ with site.Params.linkedin }} · <a href="{{ . }}">LinkedIn</a>{{ end }}
     </div>
     <div>
       <strong>Part of</strong><br>
