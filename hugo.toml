@@ -10,6 +10,7 @@ disableKinds = ["taxonomy", "term"]
   contact_name = "Oscar William Lithgow-Serrano"
   contact_email = "oscarwilliam.lithgow@supsi.ch"   # replace with the group email once IT creates it
   github = "https://github.com/IDSIA-NLP"
+  linkedin = "https://www.linkedin.com/company/idsia-nlp"
   address = ["IDSIA USI-SUPSI", "Polo universitario Lugano – Campus Est", "Via la Santa 1", "6962 Lugano-Viganello, Switzerland"]
   map = "https://goo.gl/maps/MWDs9LP9fokESzfq6"
 
